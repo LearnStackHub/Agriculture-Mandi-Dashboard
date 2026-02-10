@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daily Mandi Prices – Farmer Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Chart.js CDN for beautiful, responsive charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+   
+      
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-logo">🌾</span>
+          <div>
+            <h1>Daily Mandi Prices</h1>
+            <p>Simple, visual prices for farmers across India</p>
+          </div>
+        </div>
+        <div class="header-meta">
+          <span id="last-updated-label">Last updated: <strong id="last-updated">–</strong></span>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="filters-panel">
+            <div class="filter-item wide">
+                <label for="search-input">Quick Search</label>
+                <input
+                  id="search-input"
+                  type="text"
+                  placeholder="Search commodity, market, district…"
+                />
+              </div>
+              
+          <h2>Filter Prices</h2>
+          <div class="filters-grid">
+            <div class="filter-item">
+              <label for="state-select">State</label>
+              <select id="state-select">
+                <option value="">All States (India)</option>
+                <option value="Andhra Pradesh">Andhra Pradesh</option>
+                <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                <option value="Assam">Assam</option>
+                <option value="Bihar">Bihar</option>
+                <option value="Chhattisgarh">Chhattisgarh</option>
+                <option value="Goa">Goa</option>
+                <option value="Gujarat">Gujarat</option>
+                <option value="Haryana">Haryana</option>
+                <option value="Himachal Pradesh">Himachal Pradesh</option>
+                <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                <option value="Jharkhand">Jharkhand</option>
+                <option value="Karnataka">Karnataka</option>
+                <option value="Kerala">Kerala</option>
+                <option value="Madhya Pradesh">Madhya Pradesh</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Manipur">Manipur</option>
+                <option value="Meghalaya">Meghalaya</option>
+                <option value="Mizoram">Mizoram</option>
+                <option value="Nagaland">Nagaland</option>
+                <option value="Odisha">Odisha</option>
+                <option value="Punjab">Punjab</option>
+                <option value="Rajasthan">Rajasthan</option>
+                <option value="Sikkim">Sikkim</option>
+                <option value="Tamil Nadu">Tamil Nadu</option>
+                <option value="Telangana">Telangana</option>
+                <option value="Tripura">Tripura</option>
+                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                <option value="Uttarakhand">Uttarakhand</option>
+                <option value="West Bengal">West Bengal</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Puducherry">Puducherry</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label for="district-select">District</label>
+              <select id="district-select">
+                <option value="">All Districts</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label for="market-select">Market (Mandi)</label>
+              <select id="market-select">
+                <option value="">All Markets</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label for="commodity-select">Commodity</label>
+              <select id="commodity-select">
+                <option value="">All Commodities</option>
+              </select>
+            </div>
+            <div class="filter-item small">
+              <label for="limit-input">Max records</label>
+              <input
+                id="limit-input"
+                type="number"
+                min="10"
+                max="5000"
+                step="10"
+                value="500"
+              />
+            </div>
+          </div>
+          <div class="filters-actions">
+            <button id="refresh-btn" class="btn primary">Load Latest Prices</button>
+            <button id="reset-btn" class="btn ghost">Clear Filters</button>
+            <span id="status-label" class="status-label">Waiting to load…</span>
+          </div>
+        </section>
+
+        <section class="visual-panel">
+          <div class="visual-card">
+            <div class="visual-header">
+              <h2>Commodity Price Comparison</h2>
+              <p>Shows modal price (₹/quintal) for the selected filters</p>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="price-chart"></canvas>
+              <div id="chart-empty" class="empty-state hidden">
+                No data for the selected filters. Try changing filters or increasing records.
+              </div>
+            </div>
+          </div>
+
+          <div class="pagination">
+            <button id="prev-page">◀ Prev</button>
+            <span id="page-info">Page 1</span>
+            <button id="next-page">Next ▶</button>
+          </div>
+          
+
+          <div class="visual-card">
+            <div class="visual-header">
+              <h2>Price Details (Table)</h2>
+              <p>Sorted by arrival date and market</p>
+            </div>
+            <div class="table-wrapper">
+              <table id="prices-table">
+                <thead>
+                  <tr>
+                    <th>State</th>
+                    <th>District</th>
+                    <th>Market</th>
+                    <th>Commodity</th>
+                    <th>Variety</th>
+                    <th>Grade</th>
+                    <th>Arrival Date</th>
+                    <th>Min (₹)</th>
+                    <th>Max (₹)</th>
+                    <th>Modal (₹)</th>
+                  </tr>
+                </thead>
+                <tbody id="prices-tbody">
+                  <!-- Rows injected by JS -->
+                </tbody>
+              </table>
+              <div id="table-empty" class="empty-state">
+                No data yet. Click <strong>Load Latest Prices</strong> to fetch today’s rates.
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>Data source: <strong>data.gov.in – Current Daily Price of Various Commodities</strong></span>
+      </footer>
+
+      <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="loading-card">
+          <div class="spinner"></div>
+          <p>Fetching latest mandi prices…</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
+

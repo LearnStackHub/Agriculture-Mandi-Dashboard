@@ -1,0 +1,15 @@
+{
+  "name": "aggr-mandi-dashboard",
+  "version": "1.0.0",
+  "description": "Farmer-friendly dashboard for daily mandi prices using data.gov.in API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "node-fetch": "^3.3.2"
+  }
+}
+
+
