@@ -68,4 +68,10 @@ GET https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070
   - Show only Modal price,
   - Or change colours, labels, and tooltips to your preferred language.
 
+## Built by
+
+This project is created by **Dattakumar**.
+
+Part of the learning resources from **LearnStackHub**  
+https://learnstackhub.com
 

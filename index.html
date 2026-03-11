@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Daily Mandi Prices – Farmer Dashboard</title>
+    <title>India Agriculture Mandi Price Dashboard</title>
     <link rel="stylesheet" href="styles.css" />
     <!-- Chart.js CDN for beautiful, responsive charts -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -16,8 +16,8 @@
         <div class="brand">
           <span class="brand-logo">🌾</span>
           <div>
-            <h1>Daily Mandi Prices</h1>
-            <p>Simple, visual prices for farmers across India</p>
+            <h1>India Agriculture Mandi Price Dashboard</h1>
+            <p>Comprehensive price analytics for farmers across India</p>
           </div>
         </div>
         <div class="header-meta">
@@ -113,10 +113,84 @@
         </section>
 
         <section class="visual-panel">
+          <!-- Statistics Cards -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon">📊</div>
+              <div class="stat-content">
+                <div class="stat-label">Total Records</div>
+                <div class="stat-value" id="stat-total">0</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">💰</div>
+              <div class="stat-content">
+                <div class="stat-label">Avg Modal Price</div>
+                <div class="stat-value" id="stat-avg-price">₹0</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">📈</div>
+              <div class="stat-content">
+                <div class="stat-label">Highest Price</div>
+                <div class="stat-value" id="stat-max-price">₹0</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">📉</div>
+              <div class="stat-content">
+                <div class="stat-label">Lowest Price</div>
+                <div class="stat-value" id="stat-min-price">₹0</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Insights Section -->
+          <div class="visual-card insights-card">
+            <div class="visual-header">
+              <h2>📊 Key Insights</h2>
+              <p>Real-time market intelligence from today's data</p>
+            </div>
+            <div class="insights-grid">
+              <div class="insight-item">
+                <div class="insight-icon">🔺</div>
+                <div class="insight-content">
+                  <div class="insight-label">Highest Price Commodity</div>
+                  <div class="insight-value" id="insight-highest">–</div>
+                  <div class="insight-detail" id="insight-highest-detail">–</div>
+                </div>
+              </div>
+              <div class="insight-item">
+                <div class="insight-icon">📦</div>
+                <div class="insight-content">
+                  <div class="insight-label">Most Traded Crop</div>
+                  <div class="insight-value" id="insight-most-traded">–</div>
+                  <div class="insight-detail" id="insight-most-traded-detail">–</div>
+                </div>
+              </div>
+              <div class="insight-item">
+                <div class="insight-icon">🔻</div>
+                <div class="insight-content">
+                  <div class="insight-label">Lowest Price Crop</div>
+                  <div class="insight-value" id="insight-lowest">–</div>
+                  <div class="insight-detail" id="insight-lowest-detail">–</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main Price Chart with Type Selector -->
           <div class="visual-card">
             <div class="visual-header">
-              <h2>Commodity Price Comparison</h2>
-              <p>Shows modal price (₹/quintal) for the selected filters</p>
+              <div>
+                <h2>Commodity Price Analysis</h2>
+                <p>Interactive visualization of commodity prices across markets</p>
+              </div>
+              <div class="chart-type-selector">
+                <button class="chart-type-btn active" data-type="bar">Bar</button>
+                <button class="chart-type-btn" data-type="line">Line</button>
+                <button class="chart-type-btn" data-type="radar">Radar</button>
+              </div>
             </div>
             <div class="chart-wrapper">
               <canvas id="price-chart"></canvas>
@@ -126,17 +200,61 @@
             </div>
           </div>
 
+          <!-- Price Range Comparison Chart -->
+          <div class="visual-card">
+            <div class="visual-header">
+              <h2>Price Range Comparison (Min/Max/Modal)</h2>
+              <p>Compare minimum, maximum, and modal prices for commodities</p>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="price-range-chart"></canvas>
+              <div id="range-chart-empty" class="empty-state hidden">
+                No data available for price range comparison.
+              </div>
+            </div>
+          </div>
+
+          <!-- Distribution Charts Row -->
+          <div class="charts-row">
+            <div class="visual-card half-width">
+              <div class="visual-header">
+                <h2>State Distribution</h2>
+                <p>Commodity distribution across states</p>
+              </div>
+              <div class="chart-wrapper">
+                <canvas id="state-chart"></canvas>
+                <div id="state-chart-empty" class="empty-state hidden">
+                  No state data available.
+                </div>
+              </div>
+            </div>
+
+            <div class="visual-card half-width">
+              <div class="visual-header">
+                <h2>Top Commodities</h2>
+                <p>Most traded commodities by volume</p>
+              </div>
+              <div class="chart-wrapper">
+                <canvas id="commodity-chart"></canvas>
+                <div id="commodity-chart-empty" class="empty-state hidden">
+                  No commodity data available.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pagination -->
           <div class="pagination">
             <button id="prev-page">◀ Prev</button>
             <span id="page-info">Page 1</span>
             <button id="next-page">Next ▶</button>
           </div>
-          
 
+          <!-- Price Details Table -->
           <div class="visual-card">
             <div class="visual-header">
               <h2>Price Details (Table)</h2>
-              <p>Sorted by arrival date and market</p>
+              <p>Detailed price information sorted by arrival date and market</p>
             </div>
             <div class="table-wrapper">
               <table id="prices-table">
@@ -159,7 +277,7 @@
                 </tbody>
               </table>
               <div id="table-empty" class="empty-state">
-                No data yet. Click <strong>Load Latest Prices</strong> to fetch today’s rates.
+                No data yet. Click <strong>Load Latest Prices</strong> to fetch today's rates.
               </div>
             </div>
           </div>
@@ -167,7 +285,12 @@
       </main>
 
       <footer class="app-footer">
-        <span>Data source: <strong>data.gov.in – Current Daily Price of Various Commodities</strong></span>
+        <div class="footer-content">
+          <span>Source: <strong>data.gov.in Agriculture Market Dataset</strong></span>
+          <span class="footer-attribution">
+            Built by <strong>Dattakumar</strong> • <a href="https://learnstackhub.com" target="_blank" rel="noopener noreferrer">LearnStackHub</a>
+          </span>
+        </div>
       </footer>
 
       <div id="loading-overlay" class="loading-overlay hidden">
